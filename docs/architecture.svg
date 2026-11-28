@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture</title>
+  <desc id="desc">Browser, Express routers, business modules and JSON storage. Six steps trace order placement. The printable invoice renderer is highlighted for ticket 1.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#49627e"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #182b43; }
+    .heading { font-size: 36px; font-weight: 740; fill: #fff; }
+    .subtitle { font-size: 16px; fill: #c6d6e8; }
+    .section { font-size: 14px; font-weight: 720; letter-spacing: 1.3px; fill: #42617f; }
+    .name { font-size: 17px; font-weight: 720; }
+    .detail { font-size: 13px; fill: #3d536d; }
+    .box { fill: #fff; stroke: #cfdae7; }
+    .ticket { fill: #fff3e8; stroke: #bd601c; stroke-width: 2; }
+    .flow-num { font-size: 14px; font-weight: 720; fill: white; text-anchor: middle; }
+    .flow-label { font-size: 14px; font-weight: 720; }
+    .arrow { stroke: #49627e; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <rect width="1200" height="800" fill="#f1f5fa"/>
+  <rect width="1200" height="102" fill="#182b43"/>
+  <text x="42" y="49" class="heading">ShopLedger architecture</text>
+  <text x="43" y="77" class="subtitle">Point of sale, Khata credit ledger and printable GST invoices</text>
+
+  <text x="42" y="131" class="section">BROWSER AND HTTP</text>
+  <rect x="42" y="143" width="275" height="72" rx="10" class="box"/>
+  <text x="57" y="172" class="name">public/</text>
+  <text x="57" y="195" class="detail">index.html · js/app.js · css/style.css</text>
+  <line x1="320" y1="180" x2="352" y2="180" class="arrow"/>
+  <rect x="360" y="143" width="396" height="72" rx="10" class="box"/>
+  <text x="375" y="172" class="name">server.js</text>
+  <text x="375" y="195" class="detail">Express · JSON body parser · static files · /api routers</text>
+  <line x1="759" y1="180" x2="791" y2="180" class="arrow"/>
+  <rect x="799" y="143" width="359" height="72" rx="10" class="box"/>
+  <text x="814" y="172" class="name">GET /orders/:id/invoice</text>
+  <text x="814" y="195" class="detail">store.read → orders.get → invoice.render</text>
+
+  <text x="42" y="247" class="section">EXPRESS ROUTERS / MOUNTED AT /API</text>
+  <g transform="translate(42 259)">
+    <rect width="268" height="64" rx="9" class="box"/>
+    <text x="14" y="26" class="name">routes/products.js</text><text x="14" y="47" class="detail">Product catalog and active coupons</text>
+  </g>
+  <g transform="translate(324 259)">
+    <rect width="268" height="64" rx="9" class="box"/>
+    <text x="14" y="26" class="name">routes/orders.js</text><text x="14" y="47" class="detail">List, place and cancel orders</text>
+  </g>
+  <g transform="translate(606 259)">
+    <rect width="268" height="64" rx="9" class="box"/>
+    <text x="14" y="26" class="name">routes/customers.js</text><text x="14" y="47" class="detail">Khata accounts and settlements</text>
+  </g>
+  <g transform="translate(888 259)">
+    <rect width="270" height="64" rx="9" class="box"/>
+    <text x="14" y="26" class="name">routes/reports.js</text><text x="14" y="47" class="detail">Dashboard, GST audit, preview and export</text>
+  </g>
+
+  <text x="42" y="355" class="section">BUSINESS MODULES / LIB</text>
+  <rect x="876" y="341" width="16" height="16" rx="4" class="ticket"/>
+  <text x="902" y="354" class="detail">Ticket #1 scope · invoice GST and totals</text>
+
+  <g transform="translate(42 368)">
+    <rect width="212" height="61" rx="9" class="box"/>
+    <text x="13" y="25" class="name">pricing.js</text><text x="13" y="45" class="detail">Checkout totals and line GST</text>
+  </g>
+  <g transform="translate(268 368)">
+    <rect width="212" height="61" rx="9" class="box"/>
+    <text x="13" y="25" class="name">tax.js</text><text x="13" y="45" class="detail">HSN rates and CGST/SGST split</text>
+  </g>
+  <g transform="translate(494 368)">
+    <rect width="212" height="61" rx="9" class="box"/>
+    <text x="13" y="25" class="name">coupons.js</text><text x="13" y="45" class="detail">Validate and calculate discounts</text>
+  </g>
+  <g transform="translate(720 368)">
+    <rect width="212" height="61" rx="9" class="box"/>
+    <text x="13" y="25" class="name">inventory.js</text><text x="13" y="45" class="detail">Stock checks and deductions</text>
+  </g>
+  <g transform="translate(946 368)">
+    <rect width="212" height="61" rx="9" class="box"/>
+    <text x="13" y="25" class="name">ledger.js</text><text x="13" y="45" class="detail">Khata charges and settlements</text>
+  </g>
+  <g transform="translate(42 440)">
+    <rect width="212" height="61" rx="9" class="box"/>
+    <text x="13" y="25" class="name">orders.js</text><text x="13" y="45" class="detail">Order records and cancellation</text>
+  </g>
+  <g transform="translate(268 440)">
+    <rect width="212" height="61" rx="9" class="box"/>
+    <text x="13" y="25" class="name">dates.js</text><text x="13" y="45" class="detail">Order dates and date keys</text>
+  </g>
+  <g transform="translate(494 440)">
+    <rect width="212" height="61" rx="9" class="box"/>
+    <text x="13" y="25" class="name">store.js</text><text x="13" y="45" class="detail">JSON reads, writes and audit</text>
+  </g>
+  <g transform="translate(720 440)">
+    <rect width="212" height="61" rx="9" class="box"/>
+    <text x="13" y="25" class="name">reports.js</text><text x="13" y="45" class="detail">Dashboard and GST reconciliation</text>
+  </g>
+  <g transform="translate(946 440)">
+    <rect width="212" height="61" rx="9" class="ticket"/>
+    <text x="13" y="25" class="name">invoice.js</text><text x="13" y="45" class="detail">Invoice figures and printable HTML</text>
+  </g>
+
+  <text x="42" y="530" class="section">CONFIGURATION AND PERSISTENCE</text>
+  <rect x="42" y="542" width="550" height="63" rx="9" class="box"/>
+  <text x="57" y="568" class="name">config.js</text>
+  <text x="57" y="588" class="detail">Shop identity, port, HSN GST slabs, coupons and inventory defaults</text>
+  <rect x="606" y="542" width="552" height="63" rx="9" class="box"/>
+  <text x="621" y="568" class="name">data/db.json</text>
+  <text x="621" y="588" class="detail">Products, orders, customers, settlements, audit log and ID counters</text>
+
+  <text x="42" y="639" class="section">HOW AN ORDER IS PLACED</text>
+  <rect x="42" y="652" width="1116" height="112" rx="11" fill="#e3edf8" stroke="#c7d8eb"/>
+  <g transform="translate(58 675)">
+    <circle cx="10" cy="10" r="11" fill="#315e88"/><text x="10" y="15" class="flow-num">1</text>
+    <text x="0" y="45" class="flow-label">Submit cart</text><text x="0" y="67" class="detail">POST /api/orders</text>
+  </g>
+  <g transform="translate(242 675)">
+    <circle cx="10" cy="10" r="11" fill="#315e88"/><text x="10" y="15" class="flow-num">2</text>
+    <text x="0" y="45" class="flow-label">Load catalog and stock</text><text x="0" y="67" class="detail">store.read · inventory.check</text>
+  </g>
+  <g transform="translate(429 675)">
+    <circle cx="10" cy="10" r="11" fill="#315e88"/><text x="10" y="15" class="flow-num">3</text>
+    <text x="0" y="45" class="flow-label">Calculate bill</text><text x="0" y="67" class="detail">coupon validation · line GST</text>
+  </g>
+  <g transform="translate(614 675)">
+    <circle cx="10" cy="10" r="11" fill="#315e88"/><text x="10" y="15" class="flow-num">4</text>
+    <text x="0" y="45" class="flow-label">Charge Khata if selected</text><text x="0" y="67" class="detail">ledger.chargeOrderToKhata</text>
+  </g>
+  <g transform="translate(802 675)">
+    <circle cx="10" cy="10" r="11" fill="#315e88"/><text x="10" y="15" class="flow-num">5</text>
+    <text x="0" y="45" class="flow-label">Deduct and record</text><text x="0" y="67" class="detail">inventory.reserve · orders.add</text>
+  </g>
+  <g transform="translate(986 675)">
+    <circle cx="10" cy="10" r="11" fill="#315e88"/><text x="10" y="15" class="flow-num">6</text>
+    <text x="0" y="45" class="flow-label">Audit, save and reply</text><text x="0" y="67" class="detail">store.write · HTTP 201</text>
+  </g>
+</svg>
